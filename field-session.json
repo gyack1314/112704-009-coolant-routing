@@ -1,0 +1,345 @@
+{
+  "inventory": {
+    "pipes": {
+      "a": {
+        "loop": "p1",
+        "valves": [
+          "av"
+        ],
+        "max_w": 800
+      },
+      "b": {
+        "loop": "p1",
+        "valves": [
+          "bv"
+        ],
+        "max_w": 990
+      },
+      "c": {
+        "loop": "p2",
+        "valves": [
+          "cv"
+        ],
+        "max_w": 500
+      }
+    },
+    "jobs": {
+      "x": {
+        "branch": "a",
+        "w": 520
+      },
+      "y": {
+        "branch": "b",
+        "w": 430
+      },
+      "z": {
+        "branch": "c",
+        "w": 360
+      }
+    },
+    "thresholds": {
+      "min_flow_lpm": 10,
+      "pressure_delta_kpa": [
+        9,
+        28
+      ],
+      "verify_minutes": 3
+    }
+  },
+  "events": [
+    [
+      0,
+      "controller",
+      "topology",
+      {
+        "rev": 1,
+        "active": [
+          "a",
+          "b",
+          "c"
+        ]
+      }
+    ],
+    [
+      1,
+      "desk",
+      "work",
+      {
+        "id": "flush7",
+        "branch": "a",
+        "valves": [
+          "av"
+        ],
+        "estimate": [
+          4,
+          12
+        ],
+        "replacement": "q3"
+      }
+    ],
+    [
+      4,
+      "ctrl-a",
+      "stage",
+      {
+        "id": "flush7",
+        "branch": "a",
+        "stage": "vent",
+        "at": 4
+      }
+    ],
+    [
+      5,
+      "a",
+      "read",
+      {
+        "id": "a5",
+        "interval": [
+          4,
+          5
+        ],
+        "in_kpa": [
+          60,
+          62
+        ],
+        "out_kpa": [
+          51,
+          53
+        ],
+        "lpm": [
+          8,
+          10
+        ],
+        "tray": "dry",
+        "rev": 1
+      }
+    ],
+    [
+      6,
+      "b",
+      "read",
+      {
+        "id": "b5",
+        "interval": [
+          5,
+          7
+        ],
+        "in_kpa": [
+          71,
+          74
+        ],
+        "out_kpa": [
+          56,
+          59
+        ],
+        "lpm": [
+          11,
+          13
+        ],
+        "tray": "dry",
+        "rev": 1
+      }
+    ],
+    [
+      7,
+      "desk",
+      "handoff",
+      {
+        "job": "x",
+        "target": "b",
+        "decision": "h1"
+      }
+    ],
+    [
+      8,
+      "run-b",
+      "state",
+      {
+        "job": "x",
+        "branch": "b",
+        "state": "claimed",
+        "decision": "h1",
+        "at": 8
+      }
+    ],
+    [
+      8,
+      "a",
+      "disconnect",
+      {}
+    ],
+    [
+      9,
+      "desk",
+      "admit",
+      {
+        "job": "fresh",
+        "branch": "a",
+        "w": 340
+      }
+    ],
+    [
+      10,
+      "desk",
+      "handoff",
+      {
+        "job": "y",
+        "target": "a",
+        "decision": "h2"
+      }
+    ],
+    [
+      11,
+      "ctrl-a",
+      "stage",
+      {
+        "id": "flush7",
+        "branch": "a",
+        "stage": "vent-ended",
+        "at": 10
+      }
+    ],
+    [
+      12,
+      "a",
+      "read",
+      {
+        "id": "a12",
+        "interval": [
+          11,
+          12
+        ],
+        "in_kpa": [
+          71,
+          73
+        ],
+        "out_kpa": [
+          55,
+          57
+        ],
+        "lpm": [
+          12,
+          14
+        ],
+        "tray": "dry",
+        "rev": 1
+      }
+    ],
+    [
+      12,
+      "b",
+      "read",
+      {
+        "id": "b12",
+        "interval": [
+          10,
+          12
+        ],
+        "in_kpa": [
+          71,
+          74
+        ],
+        "out_kpa": [
+          56,
+          59
+        ],
+        "lpm": [
+          12,
+          13
+        ],
+        "tray": "dry",
+        "rev": 1
+      }
+    ],
+    [
+      13,
+      "tray-a",
+      "read",
+      {
+        "id": "tray4",
+        "interval": [
+          11,
+          13
+        ],
+        "tray": "wet",
+        "branch": "a",
+        "rev": 1
+      }
+    ],
+    [
+      14,
+      "run-a",
+      "state",
+      {
+        "job": "x",
+        "branch": "a",
+        "state": "stopped",
+        "decision": "h1",
+        "at": 12
+      }
+    ],
+    [
+      15,
+      "ctrl-a",
+      "recovered",
+      {
+        "branch": "a",
+        "reason": "pressure-checked",
+        "at": 14
+      }
+    ],
+    [
+      16,
+      "c",
+      "read",
+      {
+        "id": "c16",
+        "interval": [
+          12,
+          16
+        ],
+        "in_kpa": [
+          70,
+          73
+        ],
+        "out_kpa": [
+          56,
+          58
+        ],
+        "lpm": [
+          12,
+          13
+        ],
+        "tray": "dry",
+        "rev": 1
+      }
+    ],
+    [
+      16,
+      "desk",
+      "admit",
+      {
+        "job": "fresh",
+        "branch": "a",
+        "w": 340
+      }
+    ],
+    [
+      17,
+      "crew",
+      "inspect",
+      {
+        "jobs": [
+          "x",
+          "y",
+          "z"
+        ],
+        "branches": [
+          "a",
+          "b",
+          "c"
+        ]
+      }
+    ]
+  ]
+}
